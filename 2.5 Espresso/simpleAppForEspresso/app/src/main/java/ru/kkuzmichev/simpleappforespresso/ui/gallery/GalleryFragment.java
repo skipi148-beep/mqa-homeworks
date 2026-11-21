@@ -17,6 +17,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 
+import ru.kkuzmichev.simpleappforespresso.EspressoIdlingResources;
 import ru.kkuzmichev.simpleappforespresso.R;
 import ru.kkuzmichev.simpleappforespresso.databinding.FragmentGalleryBinding;
 
@@ -53,22 +54,21 @@ public class GalleryFragment extends Fragment {
 
     private void setLists() {
         for (int i = 0; i < 10; i++) {
-            itemList.add(new GalleryItem("My title", "My description", (i+1)));
+            itemList.add(new GalleryItem("My title", "My description", (i + 1)));
         }
     }
 
-
     private void fakeLoadData() {
+        EspressoIdlingResources.increment();
         progressBar.setVisibility(View.VISIBLE);
         recyclerView.setVisibility(View.INVISIBLE);
         Handler handler = new Handler();
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                {
-                    progressBar.setVisibility(View.INVISIBLE);
-                    recyclerView.setVisibility(View.VISIBLE);
-                }
+                progressBar.setVisibility(View.INVISIBLE);
+                recyclerView.setVisibility(View.VISIBLE);
+                EspressoIdlingResources.decrement();
             }
         }, 1500);
     }
